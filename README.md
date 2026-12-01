@@ -1,19 +1,22 @@
-# `@rel-time/mcp-server` — Official Rel-Time MCP Server
+# `@rel-time/mcp-server` v2.6.3 — Official Rel-Time Agent Memory & Configuration Sentinel MCP Server
 
-Official Model Context Protocol (MCP) server for **[Rel-Time](https://rel-time.com)** — enabling Claude Desktop, Cursor, Windsurf, and Google Antigravity agents to:
-1. **Hash local files with 100% Zero-Knowledge** (your file bytes never leave your computer).
-2. **Execute both Anonymous & Biometric (Passkey) Anchors** (`SHA256(File_Hash + Passkey_PubKey)`) using TouchID, FaceID, or YubiKey via `https://rel-time.com/mcp-passkey`.
-3. **Anchor SHA-256 hashes to the Bitcoin Timechain & Rel-Time VDF** (`POST /v1/anchor`).
-4. **Generate & overlay 64-ray Sun-Stamps onto PDFs and Images** (`reltime-stamped-<name>.pdf` / `.png`).
-5. **Verify Bitcoin block settlement & Merkle proofs** (`GET /v1/proof/{hash}`).
-6. **Self-provision or Reload all 4 Rel-Time Tiers via Bitcoin Lightning or Stripe Card** (`Universal Anchor $3`, `Agent Launch Pack $5 / 25`, `Autonomous Agents $50 / 500`, and `Rel-Time Superhighway $399 / 5,000`).
-7. **Run a Superhighway Cryptographic Audit Trail & Local Folder Integrity Check** (`reltime_audit_trail`), generating an interactive HTML Audit Dashboard with Corporate Hardware Passkey (`signer_public_key`) attribution and Bitcoin block verification.
+Official Model Context Protocol (MCP) server for **[Rel-Time](https://rel-time.com)** — monitor your AI agent's memory and configuration and get alerted the instant anything changes across **Claude Desktop & Claude Code**, **Gemini CLI & Google Antigravity**, **ChatGPT & OpenAI Codex**, **Cursor**, **Qwen Code**, **Kimi Code**, **OpenClaw**, and **Grok**:
+
+1. **Arm 24/7 Rel-Time Watches (`reltime_watch`) — Watcher & Chronicler Dual-Pulse:**
+   - **Pulse 01 (`<2ms` Breach Pulse — Watcher):** Kernel-level watcher detects any unauthorized 1-byte modification or deletion locally, fires an OS alert + Live HTML Breach Report, and anchors an immutable **Crime Scene Receipt** to Bitcoin before an intruder can clear the shell history.
+   - **Pulse 02 (`60s` Heartbeat Pulse):** Streams zero-knowledge liveness heartbeats to the Read-Only Web Telemetry Portal (`/dashboard`). If a node is powered off, firewalled, or killed (`>150s` silent), the server independently escalates **`NODE DARK`**.
+   - **1-Click Multi-Agent Discovery (`action: "discover"` / `"arm_batch"`):** Scans local Claude Code & Desktop, Gemini CLI & Antigravity (`brain/`, `knowledge/`), OpenAI Codex, Cursor, Qwen Code, Kimi Code, OpenClaw, Grok Build, Windsurf, and Cline/Roo/Aider constitutions (`CLAUDE.md`, `SOUL.md`, `AGENTS.md`, `settings.json`, `mcp_config.json`, `.mcp.json`, `.env`) and memory streams in `<80ms`, sealing entire folders in `<150ms` (`1` unified State-Spine credit).
+   - **Chronicler Close-of-Day Sealing & Biometric Snooze:** Guards active dated/session logs (`YYYY-MM-DD`, `.jsonl`, `.log`) with Prefix Append-Guard during the workday and locks them forever at Close-of-Day (`1` hash). Evolving memories (`MEMORY.md`, `GEMINI.md`) seal **1 daily checkpoint** at Close-of-Day + save 14-day rollback copies in `~/.reltime/snapshots/` (`action: "restore_snapshot"`). Active edit sessions support Touch-ID-gated **`action: "snooze"`** (`15m`, `1h`, `4h`, or `end_of_day`) and **`action: "resume"`**.
+2. **Run 0-Credit Recursive Forensic Directory Audits (`reltime_audit_trail`):** Cross-references any local file or directory bit-for-bit against your Bitcoin Timechain ledger, Hardware Passkey (`signer_public_key`) attestations, and VDF `T_index` sequence, opening a standalone Dark/Light HTML Forensic Audit Report (`0` Hash Credits used).
+3. **100% Zero-Knowledge Local Hashing (`reltime_anchor_file`, `reltime_anchor_folder`):** File contents never leave your machine — only 32-byte SHA-256 digests are transmitted.
+4. **Hardware Passkey Attribution (`reltime_link_passkey`):** Bind TouchID, FaceID, or YubiKey via `https://rel-time.com/mcp-passkey` so anchored digests mathematically prove human/device authorship (`SHA256(File_Hash + Passkey_PubKey)`).
+5. **Zero-Account Provisioning & Top-Ups (`reltime_provision_agent_key`):** Self-provision **Agent Sentinel** (`sentinel` `$39/mo · 10 Armed Watches + 250 Hashes/mo`, expandable once via `watch_11` `+$39/mo / +11 Watches` up to a `21`-Watch cap) or **Sovereign Command** (`enterprise` `$399/mo · 64 Armed Watches + 5,000 Priority Hashes/mo`), or inject **Zero-Rotation Hash Top-Ups** (`credits_250` `$25 / +250 Hashes`, `standard` `$50 / +500 Hashes`) via **Bitcoin Lightning ⚡**, **USDC (`x402`)**, or **Stripe Card 💳**.
 
 ---
 
-## Quick Setup (Claude Desktop / Claude Code / Cursor / Windsurf / Antigravity)
+## Quick Setup (10 Seconds · Zero Environment Variables)
 
-Add the following to your `.mcp.json`, `claude_desktop_config.json`, or `.cursor/mcp.json` (no API key or `.zshrc` environment variables needed to start!):
+Add the following to your `.mcp.json`, `claude_desktop_config.json`, `mcp_config.json`, or `.cursor/mcp.json`:
 
 ```json
 {
@@ -26,27 +29,25 @@ Add the following to your `.mcp.json`, `claude_desktop_config.json`, or `.cursor
 }
 ```
 
-When you start a fresh chat and ask to anchor a file or provision a key, `@rel-time/mcp-server` automatically prompts your agent to ask which tier and payment method (**Bitcoin Lightning** or **Stripe Card**) you want first:
-1. **Universal Anchor (`pack: "universal"`, `$3 / anchor`):** Priority 10-Minute Bitcoin Queue · Standard Mode (Data Integrity + Biometric or Anonymous).
-2. **Agent Launch Pack (`pack: "launch"`, `$5 / 25 Hashes`, max 3 per key):** Priority 10-Minute Bitcoin Queue · Standard Mode · Includes 64-Ray Sun-Stamp, 1-Click Stamped Copy (`.PDF`/`.PNG`), 4-Plate Certificate, and `.JSON` Doomsday Proof.
-3. **Autonomous Agents (`pack: "standard"`, `$50 / 500 Hashes`):** Dynamic 6-Hour Batch Queue · Supports both Temporal Mode (`T_index` sub-second VDF sequencing) and Standard Mode · Reloadable anytime (`+500` credits / `$50`).
-4. **Rel-Time Superhighway (`pack: "enterprise"`, `$399 / 5,000 Hashes`):** Priority 10-Minute Bitcoin Queue · Temporal Mode (`T_index`) + Standard Mode + Data Integrity Audit & Instant Tamper Detection.
+Then ask your agent in plain English:
+> *"Scan my local AI agents and arm Rel-Time Watches on their configs and memory."*
 
-Once paid via Lightning or Stripe (or if you pass an existing `rel_key_...` key), the MCP server automatically saves your API key to `~/.reltime/api_key.json` (`0600` permissions) — no app restart or `.zshrc` edits required.
+Once claimed, your `rel_key_...` bearer key is saved automatically to `~/.reltime/api_key.json` (`0600` permissions) — no IDE restart needed.
 
 ---
 
-## Available MCP Tools
+## All 11 Included MCP Tools (100% Unlocked Across All Active Keys)
 
-| Tool Name | Requires Key? | What It Does |
+| Tool Name | Credit Cost | Capabilities & Outputs |
 | :--- | :---: | :--- |
-| `reltime_anchor_file` | Yes | Computes the SHA-256 hash of a local file **on your machine** (0 bytes uploaded), supports `biometric: true` for **Biometric Anchors** (TouchID/FaceID/YubiKey), anchors via `POST /v1/anchor`, saves `reltime-stamp-<filename>.svg`, `reltime-certificate-<filename>.html`, and `reltime-doomsday-proof-<filename>.json`, and automatically outputs a clickable **Stamped Copy** (`reltime-stamped-<name>.pdf` or `.png`). |
-| `reltime_anchor_folder` | Yes | **Bulk folder anchoring (10 to 5,000+ files in one call):** Hashes all files in a local folder 100% locally, supports `biometric: true` (Passkey) or Anonymous mode, automatically skips already-anchored files (safe to resume), and keeps your directory clean by storing per-file Doomsday Proofs inside `<folder>/_reltime_proofs/` plus a master `reltime-batch-manifest.json`. |
-| `reltime_audit_trail` | Yes | Fetches the account's chronological anchor ledger (`GET /v1/account/history`), aggregates Bitcoin block settlements, VDF `T_index` ticks, and Corporate Hardware Passkey (`signer_public_key`) signatures, optionally verifies a local file or entire folder bit-for-bit (`verify_local_path`), and spins up a self-contained interactive HTML Audit Report (`reltime-audit-report-*.html`) in your browser. |
-| `reltime_link_passkey` | **No** | Opens `https://rel-time.com/mcp-passkey` in the system browser so the user can touch TouchID / FaceID / YubiKey once, saving `{ public_key_hex, passkey_signature }` to `~/.reltime/passkey.json` for seamless Biometric Anchors. |
-| `reltime_stamp_file` | **No** | Overlays the authentic 64-ray Sun-Stamp onto the bottom-right corner of any local PDF or Image (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`) 100% locally. |
-| `reltime_anchor_hash` | Yes | Anchors any 64-char hex SHA-256 hash in `standard` (10-min Express / Integrity) or `temporal` (VDF sequence ordering) mode. |
-| `reltime_get_sun_stamp` | **No** | Fetches the deterministic 64-ray SVG Sun-Stamp (`GET /v1/stamp/{hash}`) and returns ready-to-paste Markdown/HTML badge snippets. |
-| `reltime_check_proof` | **No** | Queries `GET /v1/proof/{hash}` for Bitcoin TXID, Block Height, UTC Timestamp, and Merkle inclusion path, and optionally saves/updates the `.json` Doomsday Proof receipt on disk. |
-| `reltime_account_status` | Yes | Checks remaining Hash Credits and tier status (`GET /v1/account`). |
-| `reltime_provision_agent_key` | **No** | Provisions or reloads any of the 4 Rel-Time Tiers (`universal` `$3`, `launch` `$5/25`, `standard` `$50/500`, `enterprise` `$399/5,000`) via **Bitcoin Lightning** or **Stripe Card**. |
+| `reltime_watch` | `1 Credit / Seal` (`0` for `discover`, `status`, `snooze`) | **24/7 Agent Memory & Config Guard (`discover \| arm \| arm_batch \| status \| snooze \| resume \| seal_now \| restore_snapshot \| resolve \| disarm`):** Auto-discovers local agents in `<80ms`, seals folders in `<150ms` (`1` credit), runs `<2ms` kernel tripwires (**Watcher** `vault_lock` or **Chronicler** Close-of-Day `auto_seal`), saves 14-day memory rollback snapshots, and anchors Bitcoin Crime Scene Receipts on breach. |
+| `reltime_audit_trail` | `0 Credits · Read-Only` | **Forensic Directory & Ledger Audit:** Fetches `/v1/account/history`, verifies any local file or folder bit-for-bit (`verify_local_path`), filters by Hardware Passkey signer, and opens a standalone Dark/Light HTML Forensic Audit Report (`.html` + optional `.csv`). |
+| `reltime_anchor_folder` | `1 Credit / New File` | **Bulk Zero-Knowledge Folder Baseline (10 to 5,000+ files):** Hashes local folders 100% on-device, supports `biometric: true` Passkey signing, skips already-sealed files, and writes clean proofs into `_reltime_proofs/` + `reltime-batch-manifest.json`. |
+| `reltime_anchor_file` | `1 Credit / File` | **Single-File Zero-Knowledge Seal:** Hashes locally (0 bytes uploaded), supports `biometric: true` Passkey signing, anchors to Bitcoin, and outputs the Stamped Copy (`.pdf`/`.png`), 4-Plate Sovereign Certificate (`.html`), 64-Ray Sun-Stamp (`.svg`), and Doomsday Proof (`.json`). |
+| `reltime_anchor_hash` | `1 Credit / Digest` | **Raw Digest / Agent State Sequencer:** Anchors any pre-computed 64-char SHA-256 hex digest with unified Forward-Secure State Spine (`S_i`) chaining and VDF `T_index` temporal ordering. |
+| `reltime_link_passkey` | `0 Credits · Local` | **Hardware Passkey Co-Signing Bridge:** Opens `https://rel-time.com/mcp-passkey` to bind TouchID, FaceID, or YubiKey once to `~/.reltime/passkey.json`. |
+| `reltime_stamp_file` | `0 Credits · Local` | **Local Visual Sun-Stamp Overlay:** Stamps the `+14°` 64-ray Sun-Stamp onto the bottom-right corner of any local PDF or Image 100% offline/locally. |
+| `reltime_check_proof` | `0 Credits · Public` | **Bitcoin & Merkle Verification:** Queries `GET /v1/proof/{hash}` for Bitcoin Block Height, TXID, UTC Time, and Merkle path, and exports the 4-Plate Certificate HTML on demand. |
+| `reltime_get_sun_stamp` | `0 Credits · Public` | **Deterministic 64-Ray SVG:** Downloads `GET /v1/stamp/{hash}` and returns embeddable Markdown/HTML snippets. |
+| `reltime_account_status` | `0 Credits · Read-Only` | **Telemetry & Credit Balance:** Queries `GET /v1/account` for remaining Hash Credits, active Watch slots (`active_watches_count / max_watches`), and subscription status. |
+| `reltime_provision_agent_key` | `Stripe / ⚡ / USDC` | **Instant Key Provisioning & Top-Ups:** Provisions Agent Sentinel (`$39/mo`), `+11` Sentinel Watches (`watch_11` `$39/mo` · `21` cap), Sovereign Command (`$399/mo`), or one-time Hash Top-Ups (`+250` `$25` / `+500` `$50`) directly in chat. |
