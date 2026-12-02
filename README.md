@@ -1,5 +1,9 @@
 # `@rel-time/mcp-server` v2.6.3 — Official Rel-Time Agent Memory & Configuration Sentinel MCP Server
 
+<a href="https://glama.ai/mcp/servers/relsun369-dev/reltime-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/relsun369-dev/reltime-mcp/badge" alt="reltime-mcp MCP server" />
+</a>
+
 Official Model Context Protocol (MCP) server for **[Rel-Time](https://rel-time.com)** — monitor your AI agent's memory and configuration and get alerted the instant anything changes across **Claude Desktop & Claude Code**, **Gemini CLI & Google Antigravity**, **ChatGPT & OpenAI Codex**, **Cursor**, **Qwen Code**, **Kimi Code**, **OpenClaw**, and **Grok**:
 
 1. **Arm 24/7 Rel-Time Watches (`reltime_watch`) — Watcher & Chronicler Dual-Pulse:**
